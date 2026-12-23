@@ -1,0 +1,4 @@
+- dc-corridor.jpg: Photo by Schäferle on Pixabay (https://pixabay.com/photos/server-space-the-server-room-dark-2160321/)
+- noc-desk.jpg: Photo by SpaceX-Imagery on Pixabay (https://pixabay.com/photos/space-center-spacex-control-center-693251/)
+- rack-panel.jpg: Photo by LoboStudioHamburg on Pixabay (https://pixabay.com/photos/network-connection-pc-web-address-197300/)
+- field-tech.jpg: Photo by StockSnap on Pixabay (https://pixabay.com/photos/engineer-fiber-fieldengineer-2558705/)
