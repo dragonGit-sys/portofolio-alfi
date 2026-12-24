@@ -1,0 +1,72 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>body{margin:0;font:12px monospace;background:#fff}iframe{border:0;display:block}pre{white-space:pre-wrap;margin:0;padding:4px;font:12px monospace}</style></head>
+<body>
+<pre id="out">waiting</pre>
+<iframe id="f" src="/" style="width:1280px;height:720px;border:0"></iframe>
+<script>
+const out = document.getElementById("out");
+const f = document.getElementById("f");
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+function findBtn(root, re) {
+  return [...root.querySelectorAll("button, a")].find((b) => re.test((b.textContent || "").trim()) && b.offsetParent !== null);
+}
+function allTexts(doc) {
+  const res = [];
+  for (const el of doc.querySelectorAll("body *")) {
+    if (el.closest("script,style,noscript,svg")) continue;
+    let direct = "";
+    for (const n of el.childNodes) if (n.nodeType === 3) direct += n.textContent;
+    direct = direct.trim();
+    if (!direct) continue;
+    const cs = getComputedStyle(el);
+    if (cs.visibility !== "visible" || cs.display === "none") continue;
+    const r = el.getBoundingClientRect();
+    if (r.width < 2 || r.height < 2) continue;
+    res.push({ el, r, name: direct.slice(0, 22) });
+  }
+  return res;
+}
+function overlaps(items) {
+  const res = [];
+  for (let i = 0; i < items.length; i++) {
+    for (let j = i + 1; j < items.length; j++) {
+      const a = items[i], b = items[j];
+      if (a.el === b.el || a.el.contains(b.el) || b.el.contains(a.el)) continue;
+      const ox = Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left);
+      const oy = Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.top, b.r.top);
+      if (ox > 1 && oy > 1) res.push(a.name + " <> " + b.name);
+    }
+  }
+  return res.sort();
+}
+async function run() {
+  try { localStorage.setItem("portfolio.locale", "en"); } catch (e) {}
+  await sleep(200);
+  f.src = "/";
+  await sleep(6500);
+  const doc = f.contentDocument;
+  const nav = findBtn(doc, /INSPECT THE WORK/i);
+  if (nav) nav.click();
+  await sleep(5600);
+  const enter = findBtn(doc, /Enter case room/i);
+  if (enter) enter.click();
+  const t0 = performance.now();
+  const lines = [];
+  let lastKey = "";
+  for (let i = 0; i < 200; i++) {
+    const all = allTexts(doc);
+    const ov = overlaps(all);
+    const step = (doc.querySelector(".lab-step-btn.is-active")?.textContent || "").trim().slice(0, 18);
+    const key = ov.join("|");
+    if (key !== lastKey) {
+      lastKey = key;
+      lines.push("t=" + Math.round(performance.now() - t0) + "ms step=" + step + " n=" + ov.length + (ov.length ? " :: " + ov.slice(0, 8).join(" ; ") : ""));
+      out.textContent = lines.slice(-24).join("\n");
+    }
+    await sleep(60);
+  }
+  out.textContent = lines.join("\n") + "\nDONE";
+}
+run();
+</script>
+</body></html>

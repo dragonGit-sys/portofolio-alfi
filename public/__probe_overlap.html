@@ -1,0 +1,36 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>body{margin:0;font:12px monospace;background:#fff}iframe{border:0;display:block}pre{white-space:pre-wrap;margin:0;padding:4px;max-height:160px;overflow:auto}</style></head>
+<body>
+<input id="wait" placeholder="wait" style="width:60px">
+<pre id="out">loading</pre>
+<iframe id="f"></iframe>
+<script>
+const f = document.getElementById("f");
+const out = document.getElementById("out");
+f.style.width = "1280px"; f.style.height = "720px"; f.src = "/";
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+f.onload = async () => {
+  await sleep(4500);
+  const doc = f.contentDocument, win = f.contentWindow;
+  const b = doc.querySelector(".site-nav li:nth-child(2) .site-nav__link");
+  if (b) b.click();
+  await sleep(3000);
+  const lines = [];
+  for (const el of doc.querySelectorAll(".brand, .brand__text, .brand__text span")) {
+    const r = el.getBoundingClientRect();
+    lines.push("T " + el.tagName + "." + (typeof el.className === "string" ? el.className : el.className && el.className.baseVal || "") + " " + [r.left, r.top, r.right, r.bottom].map(Math.round) + " txt=" + JSON.stringify((el.innerText || "").replace(/\s+/g, " ").trim().slice(0, 20)));
+    for (const o of doc.querySelectorAll("*")) {
+      if (o === el || o.contains(el) || el.contains(o)) continue;
+      const cs = win.getComputedStyle(o);
+      if (cs.display === "none" || cs.visibility === "hidden") continue;
+      const rr = o.getBoundingClientRect();
+      if (rr.width < 1 || rr.height < 1) continue;
+      const ix = Math.min(r.right, rr.right) - Math.max(r.left, rr.left);
+      const iy = Math.min(r.bottom, rr.bottom) - Math.max(r.top, rr.top);
+      if (ix > 1 && iy > 1) lines.push("  X " + o.tagName + "." + (typeof o.className === "string" ? o.className : o.className && o.className.baseVal || "") + " " + [rr.left, rr.top, rr.right, rr.bottom].map(Math.round) + " ix=" + Math.round(ix) + " iy=" + Math.round(iy) + " txt=" + JSON.stringify((o.innerText || o.textContent || "").replace(/\s+/g, " ").trim().slice(0, 30)));
+    }
+  }
+  out.textContent = "HDR5\n" + lines.join("\n");
+};
+</script>
+</body></html>

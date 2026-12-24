@@ -1,0 +1,39 @@
+<!doctype html>
+<html><body style="margin:0;background:#fff">
+<pre id="out" style="font:12px monospace;white-space:pre-wrap">waiting</pre>
+<iframe id="f" src="/" style="width:1280px;height:800px;border:0"></iframe>
+<script>
+const f = document.getElementById("f");
+f.addEventListener("load", () => {
+  const d = f.contentDocument;
+  const w = f.contentWindow;
+  const out = [];
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  function lit() {
+    const ch = d.querySelector(".build__chapter");
+    const ws = Array.from(ch.querySelectorAll(".build__word"));
+    let l = 0, m = 0;
+    ws.forEach((el) => { const o = parseFloat(getComputedStyle(el).opacity); if (o > 0.9) l++; else if (o > 0.4) m++; });
+    return l + "/" + m;
+  }
+  async function run() {
+    await sleep(6000);
+    const sec = d.getElementById("build");
+    const top = sec.getBoundingClientRect().top + w.scrollY;
+    const R = sec.offsetHeight - w.innerHeight;
+    w.scrollTo(0, Math.round(top + R * 0.22));
+    await sleep(1500);
+    out.push("before lit=" + lit() + " y=" + Math.round(w.scrollY));
+    const btn = d.querySelector('.lang-switch button[lang="en"]') || d.querySelector('.lang-switch button:not([lang="id"])');
+    out.push("btn=" + (btn ? btn.getAttribute("lang") + "/" + btn.textContent + "/active=" + btn.className : "none"));
+    btn && btn.click();
+    await sleep(1200);
+    out.push("after lang lit=" + lit() + " y=" + Math.round(w.scrollY) + " eyebrow=" + (d.querySelector("#build .eyebrow, #build [class*=eyebrow]")?.textContent || "").slice(0, 30));
+    await sleep(1500);
+    out.push("later lit=" + lit() + " y=" + Math.round(w.scrollY));
+    document.getElementById("out").textContent = out.join("\n");
+  }
+  setTimeout(run, 1500);
+});
+</script>
+</body></html>

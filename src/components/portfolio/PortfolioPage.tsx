@@ -8,6 +8,7 @@ import Lenis from "lenis";
 import { useI18n } from "@/lib/i18n";
 import { prefersReducedMotion, setLenis, scrollToSection } from "@/lib/scroll";
 import { AboutSection } from "./AboutSection";
+import { BuildSection } from "./BuildSection";
 import { ContactFooter } from "./ContactFooter";
 import { Hero } from "./Hero";
 import { LoaderScreen } from "./LoaderScreen";
@@ -21,7 +22,7 @@ import { SkillsSection } from "./SkillsSection";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-const SECTION_IDS = ["home", "work", "profile", "skills", "about", "record", "contact"];
+const SECTION_IDS = ["home", "build", "work", "profile", "skills", "about", "record", "contact"];
 const pad = (value: number) => String(value).padStart(2, "0");
 
 export function PortfolioPage() {
@@ -387,7 +388,7 @@ export function PortfolioPage() {
               (element) =>
                 !element.classList.contains("section-head") &&
                 !element.closest(".section-head") &&
-                !element.matches(".work__tabs, .principle, .about__quote, .record__experience"),
+                !element.matches(".work__tabs, .work__lab, .work__theme-row, .principle, .about__quote, .record__experience"),
             )
             .forEach((element, index) => {
               const tilt = element.matches(
@@ -649,6 +650,7 @@ export function PortfolioPage() {
         <main id="main">
           <Hero onNavigate={onNavigate} />
           <Marquee items={c.marquee.items} />
+          <BuildSection />
           <Projects onNavigate={onNavigate} />
           <ProfileSection />
           <SkillsSection />

@@ -24,8 +24,8 @@ export function LanguageSwitch() {
           key={item.code}
           type="button"
           lang={item.code}
-          aria-label={item.label}
           aria-pressed={locale === item.code}
+          aria-label={`${item.code.toUpperCase()} — ${item.label}`}
           className={locale === item.code ? "is-active" : undefined}
           onClick={() => setLocale(item.code)}
         >
@@ -122,8 +122,8 @@ export function SiteNav({ activeSection }: SiteNavProps) {
         <button
           type="button"
           className="brand"
+          aria-label={`${site.wordmark} — ${site.name} (${c.common.backToTop})`}
           onClick={() => go("home")}
-          aria-label={c.common.brandAria(c.common.backToTop)}
         >
           <span className="brand__mark" aria-hidden="true">
             <i />
@@ -148,7 +148,7 @@ export function SiteNav({ activeSection }: SiteNavProps) {
                   aria-current={activeSection === item.id ? "location" : undefined}
                   onClick={() => go(item.id)}
                 >
-                  <span className="site-nav__index">{item.index}</span>
+                  <span className="site-nav__index" data-index={item.index} aria-hidden="true" />
                   {item.label}
                 </button>
               </li>

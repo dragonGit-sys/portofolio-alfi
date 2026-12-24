@@ -16,7 +16,22 @@ export type RichLine = { text: string; em?: string };
 
 export type NavItem = { id: string; label: string; index: string };
 
-export type ProjectScene = "network" | "server" | "database" | "cctv" | "audit" | "web";
+export type ProjectScene =
+  | "network"
+  | "server"
+  | "database"
+  | "cctv"
+  | "audit"
+  | "web"
+  | "campus"
+  | "ospf"
+  | "dualwan"
+  | "vpn"
+  | "firewall"
+  | "qos"
+  | "noc";
+
+export type BuildDeviceKind = "switch" | "fortigate" | "ap" | "router";
 
 export type ProjectFlowStep = {
   key: string;
@@ -131,6 +146,22 @@ export type PortfolioContent = {
     proof: Metric[];
   };
   marquee: { items: string[] };
+  build: {
+    eyebrow: string;
+    scrollHint: string;
+    stageAria: string;
+    stageLoading: string;
+    stageUnavailable: string;
+    fallbackLabel: string;
+    deviceOf: (current: number, total: number) => string;
+    chapters: {
+      device: BuildDeviceKind;
+      tag: string;
+      spec: string;
+      text: string;
+      highlight: string;
+    }[];
+  };
   telemetry: {
     groupAria: string;
     title: string;
@@ -159,7 +190,6 @@ export type PortfolioContent = {
     media: { unavailable: (title: string) => string; text: string; retry: string };
     empty: { title: string; body: string; cta: string };
     openCase: string;
-    openCaseAria: (title: string) => string;
     portal: { kicker: string; title: string; body: string };
     roomUi: {
       close: string;
@@ -171,12 +201,36 @@ export type PortfolioContent = {
       stepsAria: string;
       stepOf: (current: number, total: number) => string;
       signalLabel: string;
-      prevStep: string;
-      nextStep: string;
+      back: string;
+      next: string;
       play: string;
       pause: string;
       keyboardHint: string;
       exitHint: string;
+      labEyebrow: string;
+      casePrefix: string;
+      projectLibrary: string;
+      projectCount: (count: number) => string;
+      projectTabsAria: string;
+      searchPlaceholder: string;
+      searchClear: string;
+      searchEmpty: string;
+      themeLabel: string;
+      themeWarm: string;
+      themeMono: string;
+      replay: string;
+      legendPacket: string;
+      legendLink: string;
+      legendNode: string;
+      stepStart: string;
+      stepBuild: string;
+      stepDone: string;
+      lessonsTitle: string;
+      outcomeLabel: string;
+      watchOutLabel: string;
+      simNote: string;
+      sceneLoading: string;
+      progressLabel: string;
     };
     projects: ProjectContent[];
   };
@@ -347,12 +401,13 @@ const en: PortfolioContent = {
   },
   nav: [
     { id: "home", label: "Home", index: "00" },
-    { id: "work", label: "Work", index: "01" },
-    { id: "profile", label: "Profile", index: "02" },
-    { id: "skills", label: "Skills", index: "03" },
-    { id: "about", label: "About", index: "04" },
-    { id: "record", label: "Career", index: "05" },
-    { id: "contact", label: "Contact", index: "06" },
+    { id: "build", label: "Build", index: "01" },
+    { id: "work", label: "Work", index: "02" },
+    { id: "profile", label: "Profile", index: "03" },
+    { id: "skills", label: "Skills", index: "04" },
+    { id: "about", label: "About", index: "05" },
+    { id: "record", label: "Career", index: "06" },
+    { id: "contact", label: "Contact", index: "07" },
   ],
   navLabels: {
     primaryAria: "Primary",
@@ -407,6 +462,46 @@ const en: PortfolioContent = {
   marquee: {
     items: ["ROUTING", "VLAN & NAT", "MIKROTIK", "CCTV & SERVERS", "FIBER OPTIC", "DATABASES"],
   },
+  build: {
+    eyebrow: "01 / WHAT I BUILD",
+    scrollHint: "Scroll — the rack turns as the sentence lights up",
+    stageAria: "Interactive 3D models of the network hardware I deploy: a switch, a FortiGate firewall, an access point and a MikroTik router",
+    stageLoading: "Loading the 3D rack",
+    stageUnavailable: "This device needs WebGL. The rack summary is below.",
+    fallbackLabel: "HARDWARE IN THIS RACK",
+    deviceOf: (current, total) =>
+      `Device ${String(current).padStart(2, "0")} of ${String(total).padStart(2, "0")}`,
+    chapters: [
+      {
+        device: "switch",
+        tag: "SWITCH",
+        spec: "24-port L2/L3 · VLAN segmented",
+        text: "I build segmented networks — stacked switches, clean VLANs, every port patched and labelled.",
+        highlight: "switches",
+      },
+      {
+        device: "fortigate",
+        tag: "FORTIGATE",
+        spec: "Edge firewall · NAT & policy",
+        text: "I stand a FortiGate at the edge — NAT, policy, and a firewall rule for every flow.",
+        highlight: "FortiGate",
+      },
+      {
+        device: "ap",
+        tag: "ACCESS POINT",
+        spec: "Wi-Fi coverage · PoE",
+        text: "I hang access points where signal has to reach every room.",
+        highlight: "access points",
+      },
+      {
+        device: "router",
+        tag: "MIKROTIK ROUTER",
+        spec: "Routing · NAT · QoS",
+        text: "I route it all through MikroTik, then document every cable so the next engineer can follow.",
+        highlight: "MikroTik",
+      },
+    ],
+  },
   telemetry: {
     groupAria: "Sample network telemetry",
     title: "Network pulse",
@@ -420,10 +515,10 @@ const en: PortfolioContent = {
     allClear: "all clear",
   },
   work: {
-    eyebrow: "01 / SELECTED WORK",
+    eyebrow: "02 / SELECTED WORK",
     title: { before: "Hands-on work, ", em: "documented end to end." },
     intro:
-      "Six case files from coursework, self-directed practice and field IT work: segmented routing, a Linux server, database migration, CCTV in the server room, SPBU device audits and a web platform.",
+      "Thirteen case files: six hands-on builds from coursework, practice and field IT work, plus seven network lab blueprints — campus LAN, OSPF multi-site, dual ISP, IPsec VPN, DMZ firewall, QoS and NOC monitoring.",
     tabsAria: "Project list",
     caseFile: "PROJECT",
     stockPhoto: "Stock photo · illustrative",
@@ -444,7 +539,6 @@ const en: PortfolioContent = {
       cta: "Open a channel",
     },
     openCase: "Enter case room",
-    openCaseAria: (title) => `Open the full-screen case room: ${title}`,
     portal: {
       kicker: "CASE ROOM · FULL SCREEN",
       title: "The rack is open.",
@@ -461,12 +555,36 @@ const en: PortfolioContent = {
       stepOf: (current, total) =>
         `Step ${String(current).padStart(2, "0")} of ${String(total).padStart(2, "0")}`,
       signalLabel: "SIGNAL",
-      prevStep: "Previous step",
-      nextStep: "Next step",
+      back: "Back",
+      next: "Next",
       play: "Play flow",
       pause: "Pause flow",
       keyboardHint: "← → change step",
       exitHint: "Esc closes the room",
+      labEyebrow: "CASE LAB",
+      casePrefix: "CASE",
+      projectLibrary: "Case library",
+      projectCount: (count) => `${count} cases`,
+      projectTabsAria: "Portfolio projects",
+      searchPlaceholder: "Search cases…",
+      searchClear: "Clear search",
+      searchEmpty: "No cases match your search.",
+      themeLabel: "Case room theme",
+      themeWarm: "Warm",
+      themeMono: "Black & white",
+      replay: "Replay",
+      legendPacket: "packet",
+      legendLink: "link",
+      legendNode: "active stage",
+      stepStart: "Problem",
+      stepBuild: "Build",
+      stepDone: "Verified",
+      lessonsTitle: "You'll learn",
+      outcomeLabel: "Outcome",
+      watchOutLabel: "Watch out",
+      simNote: "Simulated readout that follows the project flow.",
+      sceneLoading: "Loading the lab scene",
+      progressLabel: "Progress",
     },
     projects: [
       {
@@ -943,10 +1061,577 @@ const en: PortfolioContent = {
           },
         ],
       },
+      {
+        slug: "campus-lan",
+        index: "07",
+        title: "A three-floor campus LAN with department segments",
+        context: "Network lab · Blueprint",
+        period: "Lab blueprint",
+        duration: "Designed · not yet built",
+        discipline: "VLAN · STP · Inter-VLAN routing",
+        summary:
+          "Blueprint for a campus LAN on a core–distribution–access topology: VLANs per department, 802.1Q trunks with EtherChannel and STP, inter-VLAN routing with DHCP relay, and ACLs enforced at the core.",
+        problem:
+          "One flat network lets broadcasts cross every floor, guests reach staff servers, and a single loop take the building down.",
+        approach:
+          "Planned VLANs and an ACL policy map first, then access switches with port security, redundant trunks to the distribution layer, SVI gateways and DHCP relay on the core, and a default route with NAT at the edge.",
+        outcome:
+          "A build-ready design and test plan — VLAN isolation, inter-VLAN routing, and ACL allow/deny tests including cases that must fail — ready to build in Packet Tracer.",
+        metrics: [
+          { value: "3", label: "VLANs: staff, lab, guest" },
+          { value: "CORE-L3", label: "Inter-VLAN gateway and DHCP relay" },
+          { value: "ACL", label: "Applied at the core" },
+        ],
+        stack: ["Cisco Packet Tracer", "VLAN", "802.1Q", "EtherChannel", "STP", "ACL"],
+        image: "/stock/rack-panel.jpg",
+        imageAlt: "Network and server cabling wired into a patch panel",
+        imagePosition: "50% 55%",
+        scene: "campus",
+        room: "Campus wiring closet and core rack",
+        roomNote:
+          "Departments land on the access switch, trunks climb to distribution, and the core routes between VLANs before the edge reaches the ISP.",
+        flow: [
+          {
+            key: "plan",
+            short: "Plan",
+            title: "Map the VLAN and ACL policy",
+            detail:
+              "Before any config: list departments, VLAN IDs, subnets and which segments may reach which — a policy map first.",
+            signal: "PLAN · VLAN + ACL map",
+          },
+          {
+            key: "topology",
+            short: "Topology",
+            title: "Wire core, distribution and access",
+            detail:
+              "Access switches per floor feed the distribution switch over bundled trunks; distribution uplinks redundantly to the core, and the core reaches the edge router.",
+            signal: "LINK · core–dist–access",
+          },
+          {
+            key: "vlan",
+            short: "VLAN",
+            title: "Split access ports and trunks",
+            detail:
+              "Assign access ports to one VLAN each, enable port security, and tag only the allowed VLANs on 802.1Q trunks with a non-default native VLAN.",
+            signal: "L2 · 802.1Q · port-security",
+          },
+          {
+            key: "route",
+            short: "Route",
+            title: "Inter-VLAN gateways and DHCP relay",
+            detail:
+              "Put gateways in SVIs on the core and relay DHCP requests from each subnet to the central server so every VLAN gets addresses.",
+            signal: "L3 · SVI · ip helper",
+          },
+          {
+            key: "edge",
+            short: "Edge",
+            title: "Default route and NAT at the edge",
+            detail:
+              "Give the edge router a default route to the ISP and NAT/PAT for the campus subnets — without NAT it is a design, not an internet service.",
+            signal: "EDGE · default · PAT",
+          },
+          {
+            key: "verify",
+            short: "Verify",
+            title: "Prove ACLs with tests that must fail",
+            detail:
+              "Test guest to staff on tcp/3389 (must fail), staff to server, internet reachability and VLAN isolation; record real outputs as evidence.",
+            signal: "TEST · pass + negative",
+          },
+        ],
+      },
+      {
+        slug: "ospf-multi-site",
+        index: "08",
+        title: "HQ plus three branches on multi-area OSPF",
+        context: "Network lab · Blueprint",
+        period: "Lab blueprint",
+        duration: "Designed · not yet built",
+        discipline: "OSPF · ABR · Failover",
+        summary:
+          "Blueprint for a headquarters and three branches: OSPF across four areas with HQ as ABR, /30 transit links, route summarization, cost-based primary and backup links, MD5 authentication and DHCP relay.",
+        problem:
+          "Each branch only knows static routes to HQ; when a transit link fails traffic dies instead of moving to a backup, and route tables keep growing.",
+        approach:
+          "Planned the /30 transit links and loopbacks first, then OSPF adjacencies in area 0 at HQ and areas 1–3 at the branches, passive interfaces on LAN ports, a default route originated to the ISP, tuned link costs with an ABR summary, MD5 authentication and DHCP relay.",
+        outcome:
+          "A documented plan with expected test results — adjacencies Full, summarized routes visible, primary/backup failover, and a negative test that guest traffic stays on ISP-B — ready to build in Packet Tracer or GNS3.",
+        metrics: [
+          { value: "4", label: "OSPF areas, HQ as ABR" },
+          { value: "/16", label: "ABR summary route" },
+          { value: "MD5", label: "Adjacency authentication" },
+        ],
+        stack: [
+          "Packet Tracer / GNS3",
+          "OSPF multi-area",
+          "ABR",
+          "Route summarization",
+          "MD5 auth",
+          "DHCP relay",
+        ],
+        image: "/stock/field-tech.jpg",
+        imageAlt: "Field engineer working on fibre-optic connections at a network cabinet",
+        imagePosition: "50% 45%",
+        scene: "ospf",
+        room: "Headquarters rack and branch WAN links",
+        roomNote:
+          "Branch loops enter HQ over /30 transit links; HQ summarises them toward area 0 and advertises the default route to the ISP.",
+        flow: [
+          {
+            key: "ip-plan",
+            short: "IP plan",
+            title: "Lay out loopbacks and /30 links",
+            detail:
+              "Assign a loopback per router and a /30 for every transit link, with HQ as the ABR for each branch area, before touching OSPF.",
+            signal: "PLAN · /30 links",
+          },
+          {
+            key: "adjacency",
+            short: "Peers",
+            title: "Bring up OSPF neighbours",
+            detail:
+              "Put branch links in areas 1–3 and HQ in area 0; set passive-interface on LAN-facing ports so only transit links form adjacencies.",
+            signal: "OSPF · neighbours Full",
+          },
+          {
+            key: "default",
+            short: "Default",
+            title: "Originate a default route to the ISP",
+            detail:
+              "Give HQ a default route toward the ISP and advertise it into OSPF with default-information originate.",
+            signal: "DEFAULT · advertised",
+          },
+          {
+            key: "cost",
+            short: "Cost",
+            title: "Tune costs and summarise at the ABR",
+            detail:
+              "Set link costs so the primary link wins and the backup takes over on failure; summarise branch ranges at HQ to shrink the table.",
+            signal: "METRIC · cost + summary",
+          },
+          {
+            key: "auth",
+            short: "Auth",
+            title: "Lock adjacencies and relay DHCP",
+            detail:
+              "Add MD5 authentication between OSPF peers and ip helper addresses on each branch LAN so clients reach the HQ DHCP server.",
+            signal: "SECURITY · MD5 · relay",
+          },
+          {
+            key: "verify",
+            short: "Verify",
+            title: "Test failover and must-fail cases",
+            detail:
+              "Shut the primary link and confirm the backup carries traffic and routes return on failback; verify guest traffic stays on ISP-B.",
+            signal: "TEST · failover + guest",
+          },
+        ],
+      },
+      {
+        slug: "dual-isp-policy-routing",
+        index: "09",
+        title: "Dual ISP failover with policy routing",
+        context: "Network lab · Blueprint",
+        period: "Lab blueprint",
+        duration: "Designed · not yet built",
+        discipline: "Recursive routing · Mangle · Failover",
+        summary:
+          "Blueprint for a GNS3 + MikroTik router with two ISP uplinks: recursive routing to health-checked probes, mangle-based steering per client group, and automatic failover and failback.",
+        problem:
+          "A single ISP means one outage takes everyone offline; splitting traffic per group by hand does not survive an ISP going down.",
+        approach:
+          "Planned two WAN uplinks with recursive default routes checked by probes behind each ISP, mangle rules steering staff, lab and guest traffic, and firewall/route rules that move a group to the other ISP on failure and back on recovery.",
+        outcome:
+          "A documented plan with a test matrix: each group egresses via its assigned ISP, an ISP-A outage moves staff to ISP-B with measured loss, and failback restores the mapping — ready to build in GNS3.",
+        metrics: [
+          { value: "2", label: "ISP uplinks with probes" },
+          { value: "3", label: "Traffic groups steered" },
+          { value: "Auto", label: "Failover and failback" },
+        ],
+        stack: ["GNS3", "MikroTik CHR", "Recursive routing", "Mangle", "Health probes", "Firewall"],
+        image: "/stock/noc-desk.jpg",
+        imageAlt: "Network operations desk with monitoring screens and a server rack",
+        imagePosition: "50% 50%",
+        scene: "dualwan",
+        room: "Head office router with dual uplinks",
+        roomNote:
+          "Both ISPs feed the same MikroTik; recursive routes follow health probes and mangle rules choose which uplink each group uses.",
+        flow: [
+          {
+            key: "uplinks",
+            short: "Uplinks",
+            title: "Bring up both ISP links",
+            detail:
+              "Give each WAN its own gateway and subnet, verify each link alone, then set up recursive default routes with probes behind each ISP.",
+            signal: "WAN · 2 uplinks ready",
+          },
+          {
+            key: "groups",
+            short: "Groups",
+            title: "Define traffic groups and policy",
+            detail:
+              "List staff, lab/management and guest subnets, then write the steering policy for each group's primary and backup ISP.",
+            signal: "POLICY · group to ISP",
+          },
+          {
+            key: "steer",
+            short: "Steer",
+            title: "Mark and route with mangle",
+            detail:
+              "Mark new connections per group, route marked traffic with routing marks, and confirm each group actually leaves via its assigned ISP.",
+            signal: "MANGLE · routing marks",
+          },
+          {
+            key: "probe",
+            short: "Probe",
+            title: "Probe behind each ISP",
+            detail:
+              "Use probes beyond the ISP gateway so an upstream failure is detected, not just a dead local gateway; tie route distance to the probe result.",
+            signal: "HEALTH · upstream probe",
+          },
+          {
+            key: "failover",
+            short: "Failover",
+            title: "Fail over, then fail back",
+            detail:
+              "Kill ISP-A: staff must move to ISP-B with loss recorded, then return to ISP-A after recovery; guest traffic must stay on ISP-B.",
+            signal: "FAILOVER · loss measured",
+          },
+          {
+            key: "verify",
+            short: "Verify",
+            title: "Test with traceroutes and logs",
+            detail:
+              "Trace each group from client to internet, confirm the egress ISP before, during and after the outage, and log every result in the evidence table.",
+            signal: "TEST · per-group egress",
+          },
+        ],
+      },
+      {
+        slug: "site-to-site-vpn",
+        index: "10",
+        title: "Site-to-site IPsec VPN between HQ and a branch",
+        context: "Network lab · Blueprint",
+        period: "Lab blueprint",
+        duration: "Designed · not yet built",
+        discipline: "IPsec · IKEv2 · NAT exemption",
+        summary:
+          "Blueprint for an IPsec site-to-site VPN: IKE phase 1 and 2 proposals, an interesting-traffic ACL, NAT exemptions, and a routed tunnel so HQ and branch LANs reach each other privately over the internet.",
+        problem:
+          "The branch needs the HQ database and file server, but sending LAN traffic over the public internet in clear is not an option and a leased private line is costly.",
+        approach:
+          "Planned the LAN subnets and tunnel endpoints first, then IKEv2/ESP proposals, matched interesting traffic, exempted VPN traffic from NAT, and routed the remote subnet through the tunnel with keepalive.",
+        outcome:
+          "A documented plan with a handshake checklist: phase 1 and 2 up, SA counters rising, a ping across the tunnel, and a test that direct LAN access fails when the tunnel is down — ready to build in GNS3.",
+        metrics: [
+          { value: "IKEv2", label: "Phase 1 and 2 proposals" },
+          { value: "ESP", label: "Encrypted tunnel between sites" },
+          { value: "NAT-T", label: "UDP 4500 for NAT traversal" },
+        ],
+        stack: ["GNS3", "IPsec", "IKEv2", "ESP", "NAT exemption", "Cisco / MikroTik"],
+        image: "/stock/dc-corridor.jpg",
+        imageAlt: "Rows of server racks along a data-centre aisle",
+        imagePosition: "50% 50%",
+        scene: "vpn",
+        room: "HQ edge and branch router over the internet",
+        roomNote:
+          "Branch LAN traffic is matched by an ACL, exempted from NAT and encrypted into the tunnel toward the HQ edge.",
+        flow: [
+          {
+            key: "plan",
+            short: "Plan",
+            title: "Define sites, subnets and endpoints",
+            detail:
+              "Write down both LAN subnets, public endpoints and which hosts are allowed — the interesting-traffic ACL comes from this list.",
+            signal: "PLAN · LAN + endpoints",
+          },
+          {
+            key: "phase1",
+            short: "Phase 1",
+            title: "Agree IKE parameters",
+            detail:
+              "Match IKEv2, encryption, integrity, DH group and authentication on both edges; bring the ISAKMP SA to a quick mode.",
+            signal: "IKE · QM established",
+          },
+          {
+            key: "phase2",
+            short: "Phase 2",
+            title: "Build the ESP tunnel",
+            detail:
+              "Match transform sets, lifetimes and perfect forward secrecy, then confirm the IPsec SA is up and counters start rising.",
+            signal: "IPSEC · SA up",
+          },
+          {
+            key: "nat",
+            short: "NAT",
+            title: "Exempt VPN traffic from NAT",
+            detail:
+              "Put a deny statement before the PAT rule so traffic matching the ACL is routed into the tunnel instead of being translated.",
+            signal: "NAT · bypass ACL",
+          },
+          {
+            key: "route",
+            short: "Route",
+            title: "Route the remote subnet in",
+            detail:
+              "Route the branch subnet over the tunnel on both sides and add keepalive so the tunnel drops when a peer disappears.",
+            signal: "ROUTE · remote via tunnel",
+          },
+          {
+            key: "verify",
+            short: "Verify",
+            title: "Ping across, then prove isolation",
+            detail:
+              "Ping a HQ host from the branch and confirm encryption counters; stop the tunnel and show direct access fails as a negative test.",
+            signal: "TEST · tunnel + negative",
+          },
+        ],
+      },
+      {
+        slug: "firewall-dmz",
+        index: "11",
+        title: "Edge firewall with a segmented DMZ",
+        context: "Network lab · Blueprint",
+        period: "Lab blueprint",
+        duration: "Designed · not yet built",
+        discipline: "Zones · Stateful rules · DMZ",
+        summary:
+          "Blueprint for a core firewall with inside, DMZ and outside zones: default deny between zones, published servers reachable only on their real ports, and logging for blocked traffic.",
+        problem:
+          "Web and mail servers sit on the same flat LAN as staff PCs; one compromised server exposes the whole internal network.",
+        approach:
+          "Planned zones and a rule matrix first: inside to outside for user traffic, outside to DMZ only on published ports, DMZ to inside blocked, stateful return traffic allowed, with logging and default deny on every zone pair.",
+        outcome:
+          "A documented rule matrix and test plan — allowed web and mail access, blocked DMZ to inside and direct inside-to-DMZ admin access — ready to build in GNS3.",
+        metrics: [
+          { value: "3", label: "Zones: inside, DMZ, outside" },
+          { value: "Default deny", label: "Between every zone pair" },
+          { value: "Logged", label: "Blocked traffic is recorded" },
+        ],
+        stack: ["GNS3", "MikroTik CHR", "Zones", "Stateful firewall", "NAT", "Logging"],
+        image: "/stock/dc-corridor.jpg",
+        imageAlt: "Rows of server racks along a data-centre aisle",
+        imagePosition: "50% 50%",
+        scene: "firewall",
+        room: "Edge firewall between LAN, DMZ and internet",
+        roomNote:
+          "The firewall is the only way between zones: inside users leave to the internet, the internet reaches the DMZ only on published ports, and the DMZ cannot start connections inward.",
+        flow: [
+          {
+            key: "zones",
+            short: "Zones",
+            title: "Split inside, DMZ and outside",
+            detail:
+              "Assign each interface its zone: LAN is inside, servers are DMZ, the ISP link is outside — nothing sits in the firewall itself.",
+            signal: "PLAN · 3 zones",
+          },
+          {
+            key: "matrix",
+            short: "Policy",
+            title: "Write the rule matrix first",
+            detail:
+              "Decide allowed flows and the default deny: inside to outside allow, outside to DMZ only published ports, DMZ to inside deny, DMZ to outside deny.",
+            signal: "POLICY · default deny",
+          },
+          {
+            key: "rules",
+            short: "Rules",
+            title: "Apply stateful rules and NAT",
+            detail:
+              "Put allow rules in order, MASQUERADE/DNAT for internet access and server publishing, and log dropped packets.",
+            signal: "RULE · stateful + NAT",
+          },
+          {
+            key: "publish",
+            short: "Publish",
+            title: "Expose only the real ports",
+            detail:
+              "Forward 80/443 to the web server and mail ports to the mail server in the DMZ — nothing else inbound from outside.",
+            signal: "DNAT · published ports",
+          },
+          {
+            key: "audit",
+            short: "Audit",
+            title: "Test from each zone",
+            detail:
+              "From outside check that 80/443 work and 22/3389 fail; from the DMZ try to reach an inside host; from inside reach the internet; read the logs.",
+            signal: "TEST · allow + deny",
+          },
+          {
+            key: "harden",
+            short: "Harden",
+            title: "Log, review and document",
+            detail:
+              "Keep logging on drops, record the rules with comments, and save the export as evidence of the security policy.",
+            signal: "EVIDENCE · rules + logs",
+          },
+        ],
+      },
+      {
+        slug: "qos-voip-cctv-data",
+        index: "12",
+        title: "QoS that keeps voice and CCTV smooth under load",
+        context: "Network lab · Blueprint",
+        period: "Lab blueprint",
+        duration: "Designed · not yet built",
+        discipline: "Classification · Queueing · Measurement",
+        summary:
+          "Blueprint for QoS on a MikroTik router: classify VoIP, CCTV and data with mangle marks, put them into queues with priority and limits, and measure jitter, delay and bandwidth under load.",
+        problem:
+          "One saturated uplink makes calls choppy and CCTV streams stutter while bulk downloads take all the bandwidth.",
+        approach:
+          "Planned the traffic classes and bit budgets first, then marked VoIP and SIP ports, CCTV streams and bulk data, built queues with priority and ceilings, and wrote a test matrix for jitter, delay and throughput.",
+        outcome:
+          "A documented QoS plan and measurement table — VoIP jitter and delay before and after, CCTV continuity while a big download runs — ready to build in GNS3.",
+        metrics: [
+          { value: "3", label: "Classes: VoIP, CCTV, data" },
+          { value: "Priority", label: "Voice ahead of data" },
+          { value: "Measured", label: "Jitter, delay, throughput" },
+        ],
+        stack: ["GNS3", "MikroTik CHR", "Mangle", "Queues", "Priority and limits", "Test matrix"],
+        image: "/stock/field-tech.jpg",
+        imageAlt: "Field engineer working on fibre-optic connections at a network cabinet",
+        imagePosition: "25% 45%",
+        scene: "qos",
+        room: "Branch uplink shared by voice, CCTV and data",
+        roomNote:
+          "All three traffic classes share one uplink; queue priority and limits decide who keeps their share when the link is full.",
+        flow: [
+          {
+            key: "classes",
+            short: "Classes",
+            title: "Name the traffic and its budget",
+            detail:
+              "List VoIP (RTP/SIP ports), CCTV streams and bulk data, then set targets and ceilings for each class before configuring.",
+            signal: "PLAN · class budgets",
+          },
+          {
+            key: "marks",
+            short: "Mark",
+            title: "Classify with mangle marks",
+            detail:
+              "Mark each class in mangle — ports for RTP/SIP, address lists for CCTV, connection marks for data — and verify packets hit the marks.",
+            signal: "MANGLE · marks hit",
+          },
+          {
+            key: "queue",
+            short: "Queue",
+            title: "Build priority and limits",
+            detail:
+              "Use queues with priority for VoIP, reserved bandwidth for CCTV and a ceiling for data so one download cannot starve the rest.",
+            signal: "QUEUE · priority + ceil",
+          },
+          {
+            key: "load",
+            short: "Load",
+            title: "Push the link to its limit",
+            detail:
+              "Fill the uplink with bulk traffic and check that marks and queues keep serving voice and CCTV inside their limits.",
+            signal: "LOAD · link saturated",
+          },
+          {
+            key: "measure",
+            short: "Measure",
+            title: "Record jitter, delay and loss",
+            detail:
+              "Run ping and jitter tests for voice and throughput tests for data before and after QoS, and write the real numbers in the table.",
+            signal: "METRIC · jitter + delay",
+          },
+          {
+            key: "verify",
+            short: "Verify",
+            title: "Compare against the targets",
+            detail:
+              "Compare measured results to the class targets; a queue that exists but is never hit is not a QoS result.",
+            signal: "TEST · target vs real",
+          },
+        ],
+      },
+      {
+        slug: "noc-monitoring-automation",
+        index: "13",
+        title: "NOC monitoring and automation pipeline",
+        context: "Network lab · Blueprint",
+        period: "Lab blueprint",
+        duration: "Designed · not yet built",
+        discipline: "SNMP · Zabbix · Config backup",
+        summary:
+          "Blueprint for a monitoring and automation stack: SNMP polling and traps into Zabbix, alerting and escalation, scheduled config backups with change detection, and incident runbooks.",
+        problem:
+          "Device faults show up only when users complain, bandwidth and CPU are not tracked, and configs are lost when hardware fails because nobody backs them up.",
+        approach:
+          "Planned what to poll first — SNMP OIDs per device for interfaces, CPU, RAM and uptime — then Zabbix host templates and triggers, a trap receiver, scheduled config backups with checksums, and failover and incident scenarios to test the alerts.",
+        outcome:
+          "A documented monitoring plan with raw-data-first steps, alert and failover scenarios, and evidence (graphs, alerts, backup diffs) — ready to build on Linux with Zabbix, SNMP and scripts.",
+        metrics: [
+          { value: "SNMP", label: "Polls and traps into Zabbix" },
+          { value: "Alerts", label: "Triggered, escalated, closed" },
+          { value: "Backups", label: "Scheduled config capture" },
+        ],
+        stack: ["Linux", "Zabbix", "SNMP", "Traps", "Automation scripts", "Config backup"],
+        image: "/stock/noc-desk.jpg",
+        imageAlt: "Network operations desk with monitoring screens and a server rack",
+        imagePosition: "25% 45%",
+        scene: "noc",
+        room: "NOC desk with monitoring server and managed devices",
+        roomNote:
+          "Devices answer SNMP polls and send traps to the monitor; the scheduler pulls a copy of every config into backup storage.",
+        flow: [
+          {
+            key: "raw",
+            short: "Raw data",
+            title: "Poll devices before any dashboard",
+            detail:
+              "Enable SNMP on the router and switch, collect interfaces, CPU, RAM and uptime into raw text files first — no dashboard until the data is proven.",
+            signal: "DATA · raw SNMP works",
+          },
+          {
+            key: "monitor",
+            short: "Monitor",
+            title: "Build hosts, items and triggers",
+            detail:
+              "Create Zabbix hosts with SNMP templates, thresholds for link, CPU and disk, and a trigger for each condition that matters.",
+            signal: "ZABBIX · triggers armed",
+          },
+          {
+            key: "traps",
+            short: "Traps",
+            title: "Catch faults as they happen",
+            detail:
+              "Configure the trap receiver, send test traps for link down and high CPU, and confirm alerts arrive and escalate to the on-call channel.",
+            signal: "TRAP · alert arrives",
+          },
+          {
+            key: "backup",
+            short: "Backup",
+            title: "Back up configs on a schedule",
+            detail:
+              "Schedule config capture per device, store it with a timestamp and checksum, and flag when a config changed since the last run.",
+            signal: "BACKUP · diff + checksum",
+          },
+          {
+            key: "runbook",
+            short: "Runbook",
+            title: "Write incident and failover steps",
+            detail:
+              "Document what to check and who to call for link down, ISP outage and device crash, and how monitoring behaves during failover.",
+            signal: "RUNBOOK · on-call steps",
+          },
+          {
+            key: "verify",
+            short: "Verify",
+            title: "Prove alerts with failures",
+            detail:
+              "Unplug a link, cut an ISP path and change a config; every scenario must fire the right alert and record evidence.",
+            signal: "TEST · alert + evidence",
+          },
+        ],
+      },
     ],
   },
   profile: {
-    eyebrow: "02 / PROFILE — DATA SHEET",
+    eyebrow: "03 / PROFILE — DATA SHEET",
     title: { before: "The person behind ", em: "the racks." },
     intro:
       "Informatics engineering graduate with on-site experience across networks, servers, CCTV and field IT devices at PT Pertamina Patra Niaga MOR V Jatimbalinus.",
@@ -976,7 +1661,7 @@ const en: PortfolioContent = {
     replyBody: "Within one business day, 09:00–18:00 WIB, Monday to Friday.",
   },
   skills: {
-    eyebrow: "03 / CAPABILITY STACK",
+    eyebrow: "04 / CAPABILITY STACK",
     title: { before: "From network topology ", em: "to database schema." },
     intro:
       "Four areas of practice: network and security, systems in the field, web and databases, and the tools that keep changes tracked. Pick a domain, then try the lab.",
@@ -1119,7 +1804,7 @@ const en: PortfolioContent = {
     ],
   },
   about: {
-    eyebrow: "04 / ABOUT",
+    eyebrow: "05 / ABOUT",
     title: { before: "Reliable networks start with ", em: "tidy work." },
     intro:
       "How I work on site, in the server room and at the desk — and what I check before a device goes live.",
@@ -1155,7 +1840,7 @@ const en: PortfolioContent = {
     ],
   },
   record: {
-    eyebrow: "05 / TRACK RECORD",
+    eyebrow: "06 / TRACK RECORD",
     title: { before: "Experience, education and ", em: "recognition." },
     intro:
       "Roles across network operations, IT support, web development and research — plus the degree, certification and awards behind them.",
@@ -1253,7 +1938,7 @@ const en: PortfolioContent = {
     ],
   },
   contact: {
-    eyebrow: "06 / OPEN CHANNEL",
+    eyebrow: "07 / OPEN CHANNEL",
     topline: ["OPEN CHANNEL", "RESPONSE WITHIN 1 BUSINESS DAY", "INDONESIA · WIB (UTC+7)"],
     title: { before: "Need a network or IT system that ", em: "stays up?" },
     body: "Tell me what needs installing, fixing or auditing — network devices, servers, CCTV, databases or field IT. I reply within one business day, Jakarta time.",
@@ -1303,12 +1988,13 @@ const id: PortfolioContent = {
   },
   nav: [
     { id: "home", label: "Beranda", index: "00" },
-    { id: "work", label: "Proyek", index: "01" },
-    { id: "profile", label: "Profil", index: "02" },
-    { id: "skills", label: "Keahlian", index: "03" },
-    { id: "about", label: "Tentang", index: "04" },
-    { id: "record", label: "Karier", index: "05" },
-    { id: "contact", label: "Kontak", index: "06" },
+    { id: "build", label: "Rakit", index: "01" },
+    { id: "work", label: "Proyek", index: "02" },
+    { id: "profile", label: "Profil", index: "03" },
+    { id: "skills", label: "Keahlian", index: "04" },
+    { id: "about", label: "Tentang", index: "05" },
+    { id: "record", label: "Karier", index: "06" },
+    { id: "contact", label: "Kontak", index: "07" },
   ],
   navLabels: {
     primaryAria: "Navigasi utama",
@@ -1363,6 +2049,46 @@ const id: PortfolioContent = {
   marquee: {
     items: ["ROUTING", "VLAN & NAT", "MIKROTIK", "CCTV & SERVER", "FIBER OPTIC", "BASIS DATA"],
   },
+  build: {
+    eyebrow: "01 / YANG SAYA RAKIT",
+    scrollHint: "Gulir — rak berputar seiring kalimatnya menyala",
+    stageAria: "Model 3D interaktif perangkat jaringan yang saya pasang: switch, firewall FortiGate, access point, dan router MikroTik",
+    stageLoading: "Memuat rak 3D",
+    stageUnavailable: "Perangkat ini butuh WebGL. Ringkasan rak ada di bawah.",
+    fallbackLabel: "PERANGKAT DI RAK INI",
+    deviceOf: (current, total) =>
+      `Perangkat ${String(current).padStart(2, "0")} dari ${String(total).padStart(2, "0")}`,
+    chapters: [
+      {
+        device: "switch",
+        tag: "SWITCH",
+        spec: "24 port L2/L3 · tersegmentasi VLAN",
+        text: "Saya rakit jaringan tersegmentasi — switch bertumpuk, VLAN rapi, setiap port terpatch dan berlabel.",
+        highlight: "switch",
+      },
+      {
+        device: "fortigate",
+        tag: "FORTIGATE",
+        spec: "Firewall tepi · NAT & policy",
+        text: "Saya pasang FortiGate di tepi — NAT, policy, dan aturan firewall untuk setiap alur.",
+        highlight: "FortiGate",
+      },
+      {
+        device: "ap",
+        tag: "ACCESS POINT",
+        spec: "Cakupan Wi-Fi · PoE",
+        text: "Saya tempatkan access point supaya sinyal menjangkau setiap ruangan.",
+        highlight: "access point",
+      },
+      {
+        device: "router",
+        tag: "ROUTER MIKROTIK",
+        spec: "Routing · NAT · QoS",
+        text: "Saya rutekan semuanya lewat MikroTik, lalu dokumentasikan tiap kabel agar teknisi berikutnya bisa mengikuti.",
+        highlight: "MikroTik",
+      },
+    ],
+  },
   telemetry: {
     groupAria: "Contoh telemetri jaringan",
     title: "Denyut jaringan",
@@ -1381,10 +2107,10 @@ const id: PortfolioContent = {
     allClear: "semua aman",
   },
   work: {
-    eyebrow: "01 / PROYEK TERPILIH",
+    eyebrow: "02 / PROYEK TERPILIH",
     title: { before: "Kerja langsung di lapangan, ", em: "terdokumentasi rapi." },
     intro:
-      "Enam berkas kasus dari perkuliahan, latihan mandiri, dan kerja lapangan TI: routing tersegmentasi, server Linux, migrasi basis data, CCTV di ruang server, audit perangkat SPBU, dan platform web.",
+      "Tiga belas berkas kasus: enam hasil kerja langsung dari perkuliahan, latihan, dan kerja lapangan TI, ditambah tujuh blueprint lab jaringan — LAN kampus, OSPF multi-cabang, dual ISP, VPN IPsec, firewall DMZ, QoS, dan monitoring NOC.",
     tabsAria: "Daftar proyek",
     caseFile: "PROYEK",
     stockPhoto: "Foto stok · ilustrasi",
@@ -1405,7 +2131,6 @@ const id: PortfolioContent = {
       cta: "Hubungi saya",
     },
     openCase: "Masuk ruang kasus",
-    openCaseAria: (title) => `Buka ruang kasus layar penuh: ${title}`,
     portal: {
       kicker: "RUANG KASUS · LAYAR PENUH",
       title: "Raknya terbuka.",
@@ -1422,12 +2147,36 @@ const id: PortfolioContent = {
       stepOf: (current, total) =>
         `Langkah ${String(current).padStart(2, "0")} dari ${String(total).padStart(2, "0")}`,
       signalLabel: "SINYAL",
-      prevStep: "Langkah sebelumnya",
-      nextStep: "Langkah berikutnya",
+      back: "Kembali",
+      next: "Lanjut",
       play: "Putar alur",
       pause: "Jeda alur",
       keyboardHint: "← → ganti langkah",
       exitHint: "Esc menutup ruangan",
+      labEyebrow: "LAB KASUS",
+      casePrefix: "KASUS",
+      projectLibrary: "Pustaka kasus",
+      projectCount: (count) => `${count} kasus`,
+      projectTabsAria: "Proyek portofolio",
+      searchPlaceholder: "Cari kasus…",
+      searchClear: "Hapus pencarian",
+      searchEmpty: "Tidak ada kasus yang cocok.",
+      themeLabel: "Tema ruang kasus",
+      themeWarm: "Warm",
+      themeMono: "Hitam putih",
+      replay: "Putar ulang",
+      legendPacket: "paket",
+      legendLink: "tautan",
+      legendNode: "tahap aktif",
+      stepStart: "Masalah",
+      stepBuild: "Proses",
+      stepDone: "Teruji",
+      lessonsTitle: "Yang dipelajari",
+      outcomeLabel: "Hasil",
+      watchOutLabel: "Perhatian",
+      simNote: "Tampilan simulasi yang mengikuti alur proyek.",
+      sceneLoading: "Memuat panggung lab",
+      progressLabel: "Progres",
     },
     projects: [
       {
@@ -1904,10 +2653,577 @@ const id: PortfolioContent = {
           },
         ],
       },
+      {
+        slug: "campus-lan",
+        index: "07",
+        title: "LAN kampus tiga lantai dengan segmen per departemen",
+        context: "Lab jaringan · Blueprint",
+        period: "Blueprint lab",
+        duration: "Sudah dirancang · belum dibangun",
+        discipline: "VLAN · STP · Routing antar-VLAN",
+        summary:
+          "Blueprint LAN kampus dengan topologi core–distribution–access: VLAN per departemen, trunk 802.1Q dengan EtherChannel dan STP, routing antar-VLAN dengan DHCP relay, serta ACL di core.",
+        problem:
+          "Satu jaringan datar membuat broadcast melintasi semua lantai, tamu bisa menjangkau server staf, dan satu loop bisa menjatuhkan gedung.",
+        approach:
+          "Merencanakan VLAN dan peta kebijakan ACL lebih dulu, lalu switch access dengan port security, trunk redundan ke lapisan distribution, gateway SVI dan DHCP relay di core, serta rute default dan NAT di router tepi.",
+        outcome:
+          "Desain dan rencana uji siap bangun — isolasi VLAN, routing antar-VLAN, dan uji ACL allow/deny termasuk kasus yang harus gagal — siap dibangun di Packet Tracer.",
+        metrics: [
+          { value: "3", label: "VLAN: staf, lab, tamu" },
+          { value: "CORE-L3", label: "Gateway antar-VLAN dan DHCP relay" },
+          { value: "ACL", label: "Diterapkan di core" },
+        ],
+        stack: ["Cisco Packet Tracer", "VLAN", "802.1Q", "EtherChannel", "STP", "ACL"],
+        image: "/stock/rack-panel.jpg",
+        imageAlt: "Network and server cabling wired into a patch panel",
+        imagePosition: "50% 55%",
+        scene: "campus",
+        room: "Lemari kabel kampus dan rak core",
+        roomNote:
+          "Departemen masuk ke switch access, trunk naik ke distribution, dan core merutekan antar-VLAN sebelum tepi mencapai ISP.",
+        flow: [
+          {
+            key: "plan",
+            short: "Rencana",
+            title: "Petakan kebijakan VLAN dan ACL",
+            detail:
+              "Sebelum konfigurasi: daftar departemen, ID VLAN, subnet, dan segmen mana boleh menjangkau segmen mana — peta kebijakan dulu.",
+            signal: "RENCANA · peta VLAN + ACL",
+          },
+          {
+            key: "topology",
+            short: "Topologi",
+            title: "Sambungkan core, distribution, dan access",
+            detail:
+              "Switch access per lantai mengisi switch distribution lewat trunk bundle; distribution uplink redundan ke core, dan core menuju router tepi.",
+            signal: "LINK · core–dist–access",
+          },
+          {
+            key: "vlan",
+            short: "VLAN",
+            title: "Pisahkan port access dan trunk",
+            detail:
+              "Tetapkan port access ke satu VLAN, aktifkan port security, dan tag hanya VLAN yang diizinkan pada trunk 802.1Q dengan native VLAN bukan default.",
+            signal: "L2 · 802.1Q · port-security",
+          },
+          {
+            key: "route",
+            short: "Rute",
+            title: "Gateway antar-VLAN dan DHCP relay",
+            detail:
+              "Taruh gateway di SVI pada core dan relay permintaan DHCP tiap subnet ke server pusat agar semua VLAN dapat alamat.",
+            signal: "L3 · SVI · ip helper",
+          },
+          {
+            key: "edge",
+            short: "Tepi",
+            title: "Rute default dan NAT di tepi",
+            detail:
+              "Beri router tepi rute default ke ISP dan NAT/PAT untuk subnet kampus — tanpa NAT itu baru desain, belum layanan internet.",
+            signal: "TEPI · default · PAT",
+          },
+          {
+            key: "verify",
+            short: "Uji",
+            title: "Buktikan ACL dengan uji yang harus gagal",
+            detail:
+              "Uji tamu ke staf di tcp/3389 (harus gagal), staf ke server, akses internet, dan isolasi VLAN; catat output nyata sebagai bukti.",
+            signal: "UJI · lulus + negatif",
+          },
+        ],
+      },
+      {
+        slug: "ospf-multi-site",
+        index: "08",
+        title: "Kantor pusat plus tiga cabang pada OSPF multi-area",
+        context: "Lab jaringan · Blueprint",
+        period: "Blueprint lab",
+        duration: "Sudah dirancang · belum dibangun",
+        discipline: "OSPF · ABR · Failover",
+        summary:
+          "Blueprint kantor pusat dan tiga cabang: OSPF di empat area dengan HQ sebagai ABR, transit link /30, ringkasan rute, link utama dan cadangan berbasis cost, autentikasi MD5, dan DHCP relay.",
+        problem:
+          "Tiap cabang hanya tahu rute statis ke HQ; saat transit link putus, trafik mati bukan pindah ke cadangan, dan tabel rute terus membengkak.",
+        approach:
+          "Merencanakan transit link /30 dan loopback lebih dulu, lalu adjacensi OSPF di area 0 pada HQ dan area 1–3 pada cabang, passive interface di port LAN, rute default ke ISP, cost link yang diatur dengan ringkasan ABR, autentikasi MD5, dan DHCP relay.",
+        outcome:
+          "Rencana terdokumentasi dengan hasil uji yang diharapkan — adjacensi Full, rute ringkas terlihat, failover link utama/cadangan, dan uji negatif bahwa trafik tamu tetap lewat ISP-B — siap dibangun di Packet Tracer atau GNS3.",
+        metrics: [
+          { value: "4", label: "Area OSPF, HQ sebagai ABR" },
+          { value: "/16", label: "Rute ringkas di ABR" },
+          { value: "MD5", label: "Autentikasi adjacensi" },
+        ],
+        stack: [
+          "Packet Tracer / GNS3",
+          "OSPF multi-area",
+          "ABR",
+          "Ringkasan rute",
+          "Autentikasi MD5",
+          "DHCP relay",
+        ],
+        image: "/stock/field-tech.jpg",
+        imageAlt: "Field engineer working on fibre-optic connections at a network cabinet",
+        imagePosition: "50% 45%",
+        scene: "ospf",
+        room: "Rak kantor pusat dan link WAN cabang",
+        roomNote:
+          "Loopback cabang masuk ke HQ lewat transit link /30; HQ meringkasnya ke area 0 dan mengiklankan rute default ke ISP.",
+        flow: [
+          {
+            key: "ip-plan",
+            short: "IP plan",
+            title: "Susun loopback dan link /30",
+            detail:
+              "Tetapkan loopback per router dan /30 untuk setiap transit link, dengan HQ sebagai ABR tiap area cabang, sebelum menyentuh OSPF.",
+            signal: "RENCANA · link /30",
+          },
+          {
+            key: "adjacency",
+            short: "Tetangga",
+            title: "Bangun tetangga OSPF",
+            detail:
+              "Masukkan link cabang ke area 1–3 dan HQ ke area 0; set passive-interface di port LAN agar hanya transit link membentuk adjacensi.",
+            signal: "OSPF · tetangga Full",
+          },
+          {
+            key: "default",
+            short: "Default",
+            title: "Iklankan rute default ke ISP",
+            detail:
+              "Beri HQ rute default ke ISP dan iklankan ke OSPF dengan default-information originate.",
+            signal: "DEFAULT · diiklankan",
+          },
+          {
+            key: "cost",
+            short: "Cost",
+            title: "Atur cost dan ringkas di ABR",
+            detail:
+              "Atur cost link agar link utama menang dan cadangan mengambil alih saat gagal; ringkas rentang rute cabang di HQ untuk mengecilkan tabel.",
+            signal: "METRIK · cost + ringkasan",
+          },
+          {
+            key: "auth",
+            short: "Auth",
+            title: "Kunci adjacensi dan relay DHCP",
+            detail:
+              "Tambahkan autentikasi MD5 antar-peer OSPF dan ip helper di LAN tiap cabang agar klien mencapai server DHCP HQ.",
+            signal: "KEAMANAN · MD5 · relay",
+          },
+          {
+            key: "verify",
+            short: "Uji",
+            title: "Uji failover dan kasus harus gagal",
+            detail:
+              "Matikan link utama dan pastikan link cadangan membawa trafik serta rute kembali saat failback; pastikan trafik tamu tetap lewat ISP-B.",
+            signal: "UJI · failover + tamu",
+          },
+        ],
+      },
+      {
+        slug: "dual-isp-policy-routing",
+        index: "09",
+        title: "Failover dual ISP dengan policy routing",
+        context: "Lab jaringan · Blueprint",
+        period: "Blueprint lab",
+        duration: "Sudah dirancang · belum dibangun",
+        discipline: "Recursive routing · Mangle · Failover",
+        summary:
+          "Blueprint router GNS3 + MikroTik dengan dua uplink ISP: recursive routing ke probe health-check, steering berbasis mangle per grup klien, serta failover dan failback otomatis.",
+        problem:
+          "Satu ISP berarti satu gangguan membuat semua orang offline; membagi trafik per grup secara manual tidak bertahan saat ISP mati.",
+        approach:
+          "Merencanakan dua uplink WAN dengan rute default rekursif yang dicek probe di belakang tiap ISP, aturan mangle untuk mengarahkan trafik staf, lab, dan tamu, serta aturan firewall/rute yang memindahkan grup ke ISP lain saat gagal dan kembali saat pulih.",
+        outcome:
+          "Rencana terdokumentasi dengan matriks uji: tiap grup keluar lewat ISP yang ditetapkan, gangguan ISP-A memindahkan staf ke ISP-B dengan packet loss tercatat, dan failback mengembalikan pemetaan — siap dibangun di GNS3.",
+        metrics: [
+          { value: "2", label: "Uplink ISP dengan probe" },
+          { value: "3", label: "Grup trafik diarahkan" },
+          { value: "Auto", label: "Failover dan failback" },
+        ],
+        stack: ["GNS3", "MikroTik CHR", "Recursive routing", "Mangle", "Health probe", "Firewall"],
+        image: "/stock/noc-desk.jpg",
+        imageAlt: "Network operations desk with monitoring screens and a server rack",
+        imagePosition: "50% 50%",
+        scene: "dualwan",
+        room: "Router kantor pusat dengan dua uplink",
+        roomNote:
+          "Kedua ISP masuk ke MikroTik yang sama; rute rekursif mengikuti health probe dan aturan mangle memilih uplink tiap grup.",
+        flow: [
+          {
+            key: "uplinks",
+            short: "Uplink",
+            title: "Aktifkan kedua link ISP",
+            detail:
+              "Beri tiap WAN gateway dan subnet sendiri, uji tiap link sendirian, lalu pasang rute default rekursif dengan probe di belakang tiap ISP.",
+            signal: "WAN · 2 uplink siap",
+          },
+          {
+            key: "groups",
+            short: "Grup",
+            title: "Definisikan grup trafik dan kebijakan",
+            detail:
+              "Daftar subnet staf, lab/manajemen, dan tamu, lalu tulis kebijakan steering untuk ISP utama dan cadangan tiap grup.",
+            signal: "KEBIJAKAN · grup ke ISP",
+          },
+          {
+            key: "steer",
+            short: "Arah",
+            title: "Tandai dan rute dengan mangle",
+            detail:
+              "Tandai koneksi baru per grup, rutekan trafik bertanda dengan routing mark, dan pastikan tiap grup benar-benar keluar lewat ISP yang ditetapkan.",
+            signal: "MANGLE · routing mark",
+          },
+          {
+            key: "probe",
+            short: "Probe",
+            title: "Probe di belakang tiap ISP",
+            detail:
+              "Gunakan probe melewati gateway ISP agar gangguan upstream terdeteksi, bukan hanya gateway lokal mati; kaitkan distance rute dengan hasil probe.",
+            signal: "HEALTH · probe upstream",
+          },
+          {
+            key: "failover",
+            short: "Failover",
+            title: "Failover, lalu failback",
+            detail:
+              "Matikan ISP-A: staf harus pindah ke ISP-B dengan loss tercatat, lalu kembali ke ISP-A setelah pulih; trafik tamu harus tetap di ISP-B.",
+            signal: "FAILOVER · loss tercatat",
+          },
+          {
+            key: "verify",
+            short: "Uji",
+            title: "Uji dengan traceroute dan log",
+            detail:
+              "Trace tiap grup dari klien ke internet, pastikan ISP keluar sebelum, selama, dan sesudah gangguan, lalu catat semua hasil di tabel bukti.",
+            signal: "UJI · egress per grup",
+          },
+        ],
+      },
+      {
+        slug: "site-to-site-vpn",
+        index: "10",
+        title: "VPN IPsec site-to-site antara HQ dan cabang",
+        context: "Lab jaringan · Blueprint",
+        period: "Blueprint lab",
+        duration: "Sudah dirancang · belum dibangun",
+        discipline: "IPsec · IKEv2 · Pengecualian NAT",
+        summary:
+          "Blueprint VPN IPsec site-to-site: proposal IKE fase 1 dan 2, ACL interesting traffic, pengecualian NAT, dan tunnel terutekan agar LAN HQ dan cabang saling menjangkau secara privat lewat internet.",
+        problem:
+          "Cabang perlu database dan file server HQ, tetapi mengirim trafik LAN lewat internet terbuka tidak aman dan menyewa jalur privat mahal.",
+        approach:
+          "Merencanakan subnet LAN dan endpoint tunnel lebih dulu, lalu proposal IKEv2/ESP, mencocokkan interesting traffic, mengecualikan trafik VPN dari NAT, dan merutekan subnet remote lewat tunnel dengan keepalive.",
+        outcome:
+          "Rencana terdokumentasi dengan daftar cek handshake: fase 1 dan 2 naik, counter SA bertambah, ping lintas tunnel, dan uji bahwa akses LAN langsung gagal saat tunnel mati — siap dibangun di GNS3.",
+        metrics: [
+          { value: "IKEv2", label: "Proposal fase 1 dan 2" },
+          { value: "ESP", label: "Tunnel terenkripsi antar-site" },
+          { value: "NAT-T", label: "UDP 4500 untuk traversal NAT" },
+        ],
+        stack: ["GNS3", "IPsec", "IKEv2", "ESP", "Pengecualian NAT", "Cisco / MikroTik"],
+        image: "/stock/dc-corridor.jpg",
+        imageAlt: "Rows of server racks along a data-centre aisle",
+        imagePosition: "50% 50%",
+        scene: "vpn",
+        room: "Router tepi HQ dan router cabang lewat internet",
+        roomNote:
+          "Trafik LAN cabang dicocokkan ACL, dikecualikan dari NAT, dan dienkripsi ke tunnel menuju tepi HQ.",
+        flow: [
+          {
+            key: "plan",
+            short: "Rencana",
+            title: "Definisikan site, subnet, dan endpoint",
+            detail:
+              "Tulis kedua subnet LAN, endpoint publik, dan host yang diizinkan — ACL interesting traffic berasal dari daftar ini.",
+            signal: "RENCANA · LAN + endpoint",
+          },
+          {
+            key: "phase1",
+            short: "Fase 1",
+            title: "Sepakati parameter IKE",
+            detail:
+              "Cocokkan IKEv2, enkripsi, integritas, grup DH, dan autentikasi di kedua tepi; naikkan SA ISAKMP ke quick mode.",
+            signal: "IKE · QM terbentuk",
+          },
+          {
+            key: "phase2",
+            short: "Fase 2",
+            title: "Bangun tunnel ESP",
+            detail:
+              "Cocokkan transform set, lifetime, dan perfect forward secrecy, lalu pastikan SA IPsec naik dan counter mulai bertambah.",
+            signal: "IPSEC · SA naik",
+          },
+          {
+            key: "nat",
+            short: "NAT",
+            title: "Kecualikan trafik VPN dari NAT",
+            detail:
+              "Taruh pernyataan deny sebelum aturan PAT agar trafik yang cocok ACL masuk tunnel, bukan diterjemahkan.",
+            signal: "NAT · bypass ACL",
+          },
+          {
+            key: "route",
+            short: "Rute",
+            title: "Rutekan subnet remote",
+            detail:
+              "Rutekan subnet cabang lewat tunnel di kedua sisi dan tambahkan keepalive agar tunnel jatuh saat peer hilang.",
+            signal: "RUTE · remote via tunnel",
+          },
+          {
+            key: "verify",
+            short: "Uji",
+            title: "Ping lintas tunnel, lalu buktikan isolasi",
+            detail:
+              "Ping host HQ dari cabang dan pastikan counter enkripsi bertambah; matikan tunnel dan tunjukkan akses langsung gagal sebagai uji negatif.",
+            signal: "UJI · tunnel + negatif",
+          },
+        ],
+      },
+      {
+        slug: "firewall-dmz",
+        index: "11",
+        title: "Firewall tepi dengan DMZ tersegmen",
+        context: "Lab jaringan · Blueprint",
+        period: "Blueprint lab",
+        duration: "Sudah dirancang · belum dibangun",
+        discipline: "Zona · Aturan stateful · DMZ",
+        summary:
+          "Blueprint firewall inti dengan zona inside, DMZ, dan outside: default deny antar-zona, server publik hanya bisa dijangkau di port aslinya, dan log untuk trafik yang diblokir.",
+        problem:
+          "Server web dan mail berada di LAN datar yang sama dengan PC staf; satu server terkompromi membuka seluruh jaringan internal.",
+        approach:
+          "Merencanakan zona dan matriks aturan lebih dulu: inside ke outside untuk trafik pengguna, outside ke DMZ hanya port yang dipublikasikan, DMZ ke inside diblokir, balasan stateful diizinkan, dengan log dan default deny di setiap pasangan zona.",
+        outcome:
+          "Matriks aturan dan rencana uji terdokumentasi — akses web dan mail yang diizinkan, DMZ ke inside dan akses admin langsung inside ke DMZ diblokir — siap dibangun di GNS3.",
+        metrics: [
+          { value: "3", label: "Zona: inside, DMZ, outside" },
+          { value: "Default deny", label: "Di setiap pasangan zona" },
+          { value: "Logged", label: "Trafik diblokir tercatat" },
+        ],
+        stack: ["GNS3", "MikroTik CHR", "Zona", "Firewall stateful", "NAT", "Logging"],
+        image: "/stock/dc-corridor.jpg",
+        imageAlt: "Rows of server racks along a data-centre aisle",
+        imagePosition: "50% 50%",
+        scene: "firewall",
+        room: "Firewall tepi antara LAN, DMZ, dan internet",
+        roomNote:
+          "Firewall satu-satunya jalan antar-zona: pengguna inside keluar ke internet, internet hanya mencapai DMZ di port yang dipublikasikan, dan DMZ tak bisa memulai koneksi ke dalam.",
+        flow: [
+          {
+            key: "zones",
+            short: "Zona",
+            title: "Pisahkan inside, DMZ, dan outside",
+            detail:
+              "Tetapkan zona tiap interface: LAN adalah inside, server adalah DMZ, link ISP adalah outside — tidak ada yang menumpang di firewall sendiri.",
+            signal: "RENCANA · 3 zona",
+          },
+          {
+            key: "matrix",
+            short: "Kebijakan",
+            title: "Tulis matriks aturan lebih dulu",
+            detail:
+              "Putuskan aliran yang diizinkan dan default deny: inside ke outside izinkan, outside ke DMZ hanya port publik, DMZ ke inside tolak, DMZ ke outside tolak.",
+            signal: "KEBIJAKAN · default deny",
+          },
+          {
+            key: "rules",
+            short: "Aturan",
+            title: "Terapkan aturan stateful dan NAT",
+            detail:
+              "Susun aturan izinkan berurutan, MASQUERADE/DNAT untuk akses internet dan publikasi server, serta log paket yang di-drop.",
+            signal: "ATURAN · stateful + NAT",
+          },
+          {
+            key: "publish",
+            short: "Publikasi",
+            title: "Buka hanya port yang asli",
+            detail:
+              "Teruskan 80/443 ke web server dan port mail ke mail server di DMZ — tidak ada yang lain masuk dari luar.",
+            signal: "DNAT · port publik",
+          },
+          {
+            key: "audit",
+            short: "Audit",
+            title: "Uji dari tiap zona",
+            detail:
+              "Dari luar cek 80/443 jalan dan 22/3389 gagal; dari DMZ coba jangkau host inside; dari inside jangkau internet; baca log.",
+            signal: "UJI · izin + tolak",
+          },
+          {
+            key: "harden",
+            short: "Harden",
+            title: "Log, tinjau, dan dokumentasikan",
+            detail:
+              "Pertahankan log pada drop, catat aturan dengan komentar, dan simpan ekspor sebagai bukti kebijakan keamanan.",
+            signal: "BUKTI · aturan + log",
+          },
+        ],
+      },
+      {
+        slug: "qos-voip-cctv-data",
+        index: "12",
+        title: "QoS yang menjaga voice dan CCTV tetap lancar saat beban penuh",
+        context: "Lab jaringan · Blueprint",
+        period: "Blueprint lab",
+        duration: "Sudah dirancang · belum dibangun",
+        discipline: "Klasifikasi · Queueing · Pengukuran",
+        summary:
+          "Blueprint QoS pada router MikroTik: klasifikasikan VoIP, CCTV, dan data dengan mangle mark, masukkan ke antrean dengan prioritas dan batas, lalu ukur jitter, delay, dan bandwidth di bawah beban.",
+        problem:
+          "Satu uplink yang penuh membuat panggilan terputus-putus dan stream CCTV tersendat, sementara unduhan besar menghabiskan bandwidth.",
+        approach:
+          "Merencanakan kelas trafik dan anggaran bit lebih dulu, lalu menandai port VoIP dan SIP, stream CCTV, dan data massal, membangun antrean dengan prioritas dan ceiling, serta menulis matriks uji jitter, delay, dan throughput.",
+        outcome:
+          "Rencana QoS dan tabel pengukuran terdokumentasi — jitter dan delay VoIP sebelum/sesudah, kelancaran CCTV saat unduhan besar berjalan — siap dibangun di GNS3.",
+        metrics: [
+          { value: "3", label: "Kelas: VoIP, CCTV, data" },
+          { value: "Prioritas", label: "Voice di depan data" },
+          { value: "Terukur", label: "Jitter, delay, throughput" },
+        ],
+        stack: ["GNS3", "MikroTik CHR", "Mangle", "Antrean", "Prioritas dan batas", "Matriks uji"],
+        image: "/stock/field-tech.jpg",
+        imageAlt: "Field engineer working on fibre-optic connections at a network cabinet",
+        imagePosition: "25% 45%",
+        scene: "qos",
+        room: "Uplink cabang yang dipakai bersama voice, CCTV, dan data",
+        roomNote:
+          "Ketiga kelas trafik berbagi satu uplink; prioritas dan batas antrean menentukan siapa yang tetap dapat bagian saat link penuh.",
+        flow: [
+          {
+            key: "classes",
+            short: "Kelas",
+            title: "Namai trafik dan anggarannya",
+            detail:
+              "Daftar VoIP (port RTP/SIP), stream CCTV, dan data massal, lalu tetapkan target dan ceiling tiap kelas sebelum konfigurasi.",
+            signal: "RENCANA · anggaran kelas",
+          },
+          {
+            key: "marks",
+            short: "Tandai",
+            title: "Klasifikasikan dengan mangle mark",
+            detail:
+              "Tandai tiap kelas di mangle — port untuk RTP/SIP, address list untuk CCTV, connection mark untuk data — dan pastikan paket kena mark.",
+            signal: "MANGLE · mark kena",
+          },
+          {
+            key: "queue",
+            short: "Antrean",
+            title: "Bangun prioritas dan batas",
+            detail:
+              "Pakai antrean dengan prioritas untuk VoIP, bandwidth cadangan untuk CCTV, dan ceiling untuk data agar satu unduhan tidak membuat yang lain kelaparan.",
+            signal: "QUEUE · prioritas + ceil",
+          },
+          {
+            key: "load",
+            short: "Beban",
+            title: "Dorong link sampai batasnya",
+            detail:
+              "Isi uplink dengan trafik massal dan cek bahwa mark dan antrean tetap melayani voice dan CCTV dalam batasnya.",
+            signal: "BEBAN · link penuh",
+          },
+          {
+            key: "measure",
+            short: "Ukur",
+            title: "Catat jitter, delay, dan loss",
+            detail:
+              "Jalankan uji ping dan jitter untuk voice serta uji throughput untuk data sebelum dan sesudah QoS, lalu tulis angka nyata di tabel.",
+            signal: "METRIK · jitter + delay",
+          },
+          {
+            key: "verify",
+            short: "Uji",
+            title: "Bandingkan dengan target",
+            detail:
+              "Bandingkan hasil ukur dengan target tiap kelas; antrean yang ada tetapi tak pernah kena paket bukan hasil QoS.",
+            signal: "UJI · target vs nyata",
+          },
+        ],
+      },
+      {
+        slug: "noc-monitoring-automation",
+        index: "13",
+        title: "Pipeline monitoring dan otomasi NOC",
+        context: "Lab jaringan · Blueprint",
+        period: "Blueprint lab",
+        duration: "Sudah dirancang · belum dibangun",
+        discipline: "SNMP · Zabbix · Backup konfigurasi",
+        summary:
+          "Blueprint stack monitoring dan otomasi: polling SNMP dan trap ke Zabbix, alerting dan eskalasi, backup konfigurasi terjadwal dengan deteksi perubahan, serta runbook insiden.",
+        problem:
+          "Gangguan perangkat baru ketahuan saat pengguna komplain, bandwidth dan CPU tidak terpantau, dan konfigurasi hilang saat perangkat rusak karena tak pernah di-backup.",
+        approach:
+          "Merencanakan apa yang di-poll lebih dulu — OID SNMP per perangkat untuk interface, CPU, RAM, dan uptime — lalu template dan trigger host Zabbix, penerima trap, backup konfigurasi terjadwal dengan checksum, serta skenario failover dan insiden untuk menguji alert.",
+        outcome:
+          "Rencana monitoring terdokumentasi dengan langkah data-mentah-dulu, skenario alert dan failover, serta bukti (grafik, alert, diff backup) — siap dibangun di Linux dengan Zabbix, SNMP, dan skrip.",
+        metrics: [
+          { value: "SNMP", label: "Polling dan trap ke Zabbix" },
+          { value: "Alert", label: "Terpicu, dieskalasi, ditutup" },
+          { value: "Backup", label: "Tangkapan konfigurasi terjadwal" },
+        ],
+        stack: ["Linux", "Zabbix", "SNMP", "Trap", "Skrip otomasi", "Backup konfigurasi"],
+        image: "/stock/noc-desk.jpg",
+        imageAlt: "Network operations desk with monitoring screens and a server rack",
+        imagePosition: "25% 45%",
+        scene: "noc",
+        room: "Meja NOC dengan server monitoring dan perangkat terkelola",
+        roomNote:
+          "Perangkat menjawab polling SNMP dan mengirim trap ke monitor; penjadwal menarik salinan tiap konfigurasi ke penyimpanan backup.",
+        flow: [
+          {
+            key: "raw",
+            short: "Data mentah",
+            title: "Poll perangkat sebelum dashboard",
+            detail:
+              "Aktifkan SNMP di router dan switch, kumpulkan interface, CPU, RAM, dan uptime ke file teks mentah dulu — belum ada dashboard sebelum datanya terbukti.",
+            signal: "DATA · SNMP mentah jalan",
+          },
+          {
+            key: "monitor",
+            short: "Monitor",
+            title: "Bangun host, item, dan trigger",
+            detail:
+              "Buat host Zabbix dengan template SNMP, ambang untuk link, CPU, dan disk, serta trigger untuk tiap kondisi penting.",
+            signal: "ZABBIX · trigger siap",
+          },
+          {
+            key: "traps",
+            short: "Trap",
+            title: "Tangkap gangguan saat terjadi",
+            detail:
+              "Konfigurasi penerima trap, kirim trap uji untuk link down dan CPU tinggi, serta pastikan alert tiba dan dieskalasi ke kanal on-call.",
+            signal: "TRAP · alert tiba",
+          },
+          {
+            key: "backup",
+            short: "Backup",
+            title: "Backup konfigurasi terjadwal",
+            detail:
+              "Jadwalkan tangkap konfigurasi per perangkat, simpan dengan timestamp dan checksum, dan tandai bila konfigurasi berubah sejak jalan terakhir.",
+            signal: "BACKUP · diff + checksum",
+          },
+          {
+            key: "runbook",
+            short: "Runbook",
+            title: "Tulis langkah insiden dan failover",
+            detail:
+              "Dokumentasikan apa yang dicek dan siapa yang dihubungi untuk link down, ISP putus, dan perangkat crash, serta perilaku monitoring saat failover.",
+            signal: "RUNBOOK · langkah on-call",
+          },
+          {
+            key: "verify",
+            short: "Uji",
+            title: "Buktikan alert dengan gangguan",
+            detail:
+              "Cabut link, putus jalur ISP, dan ubah konfigurasi; setiap skenario harus memicu alert yang tepat dan mencatat bukti.",
+            signal: "UJI · alert + bukti",
+          },
+        ],
+      },
     ],
   },
   profile: {
-    eyebrow: "02 / PROFIL — DATA DIRI",
+    eyebrow: "03 / PROFIL — DATA DIRI",
     title: { before: "Orang di balik ", em: "rak jaringan." },
     intro:
       "Lulusan Teknik Informatika dengan pengalaman on-site di jaringan, server, CCTV, dan perangkat TI lapangan di PT Pertamina Patra Niaga MOR V Jatimbalinus.",
@@ -1937,7 +3253,7 @@ const id: PortfolioContent = {
     replyBody: "Dalam satu hari kerja, 09.00–18.00 WIB, Senin–Jumat.",
   },
   skills: {
-    eyebrow: "03 / KEAHLIAN",
+    eyebrow: "04 / KEAHLIAN",
     title: { before: "Dari topologi jaringan ", em: "hingga skema basis data." },
     intro:
       "Empat bidang praktik: jaringan dan keamanan, sistem di lapangan, web dan basis data, serta alat yang menjaga perubahan tetap tercatat. Pilih domain, lalu coba lab-nya.",
@@ -2080,7 +3396,7 @@ const id: PortfolioContent = {
     ],
   },
   about: {
-    eyebrow: "04 / TENTANG SAYA",
+    eyebrow: "05 / TENTANG SAYA",
     title: { before: "Jaringan andal dimulai dari ", em: "kerja yang rapi." },
     intro:
       "Cara saya bekerja di lapangan, di ruang server, dan di belakang meja — serta apa yang saya periksa sebelum perangkat dijalankan.",
@@ -2116,7 +3432,7 @@ const id: PortfolioContent = {
     ],
   },
   record: {
-    eyebrow: "05 / REKAM JEJAK",
+    eyebrow: "06 / REKAM JEJAK",
     title: { before: "Pengalaman, pendidikan, dan ", em: "penghargaan." },
     intro:
       "Peran di operasional jaringan, dukungan TI, pengembangan web, dan riset — lengkap dengan pendidikan, sertifikasi, dan penghargaan di belakangnya.",
@@ -2214,7 +3530,7 @@ const id: PortfolioContent = {
     ],
   },
   contact: {
-    eyebrow: "06 / HUBUNGI SAYA",
+    eyebrow: "07 / HUBUNGI SAYA",
     topline: ["HUBUNGI SAYA", "BALASAN DALAM 1 HARI KERJA", "INDONESIA · WIB (UTC+7)"],
     title: { before: "Butuh jaringan atau sistem TI yang ", em: "tetap hidup?" },
     body: "Ceritakan apa yang perlu dipasang, diperbaiki, atau diaudit — perangkat jaringan, server, CCTV, basis data, atau perangkat TI lapangan. Saya membalas dalam satu hari kerja, waktu Jakarta.",

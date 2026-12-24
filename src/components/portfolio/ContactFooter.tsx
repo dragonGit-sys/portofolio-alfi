@@ -325,8 +325,8 @@ export function ContactFooter({ onNavigate }: ContactFooterProps) {
         <button
           type="button"
           className="brand brand--footer"
+          aria-label={`${site.wordmark} — ${site.name} (${c.common.backToTop})`}
           onClick={() => onNavigate("home")}
-          aria-label={c.common.brandAria(c.common.backToTop)}
         >
           <span className="brand__mark" aria-hidden="true">
             <i />

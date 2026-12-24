@@ -1,6 +1,6 @@
 import type { Locale } from "@/fixtures/profile";
 
-export type RobotSectionId = "home" | "work" | "profile" | "skills" | "about" | "record" | "contact";
+export type RobotSectionId = "home" | "build" | "work" | "profile" | "skills" | "about" | "record" | "contact";
 
 export type RobotCopy = {
   name: string;
@@ -33,6 +33,7 @@ const en: RobotCopy = {
   bubbleKicker: (index, label) => `POSITION · ${index} ${label.toUpperCase()}`,
   notes: {
     home: "Home deck. Scroll slowly and I'll walk the rails with you.",
+    build: "Build rack. Scroll on — the words light up and the hardware turns.",
     work: "Work deck. Six case files, each with a server-room flow.",
     profile: "Profile plate. This is who shows up on site.",
     skills: "Skill matrix. Everything I carry into a deployment.",
@@ -51,6 +52,7 @@ const en: RobotCopy = {
     inputLabel: "Ask the robot guide",
     hints: {
       home: "Back to the top rail",
+      build: "Switch, FortiGate, AP, router",
       work: "Projects & case rooms",
       profile: "Identity & field kit",
       skills: "Tools and levels",
@@ -72,6 +74,7 @@ const id: RobotCopy = {
   bubbleKicker: (index, label) => `POSISI · ${index} ${label.toUpperCase()}`,
   notes: {
     home: "Dek beranda. Scroll pelan, aku jalan lewat rail bareng kamu.",
+    build: "Rak rakit. Gulir terus — katanya menyala dan perangkatnya berputar.",
     work: "Dek kerja. Enam berkas kasus, tiap satu ada alur ruang servernya.",
     profile: "Papan profil. Ini yang muncul kalau dipanggil ke lokasi.",
     skills: "Matriks skill. Semua yang aku bahuin saat deployment.",
@@ -90,6 +93,7 @@ const id: RobotCopy = {
     inputLabel: "Tanya pemandu robot",
     hints: {
       home: "Balik ke rail paling atas",
+      build: "Switch, FortiGate, AP, router",
       work: "Proyek & ruang kasus",
       profile: "Data diri & perangkat",
       skills: "Tools dan levelnya",
@@ -105,6 +109,7 @@ const id: RobotCopy = {
 
 const SECTION_KEYWORDS: Array<[RobotSectionId, string[]]> = [
   ["home", ["home", "beranda", "awal", "atas", "top", "mulai", "start"]],
+  ["build", ["build", "rakit", "switch", "fortigate", "firewall", "access point", "accesspoint", "router", "mikrotik", "hardware", "perangkat"]],
   ["work", ["work", "project", "projects", "proyek", "kerja", "portfolio", "portofolio", "case", "kasus"]],
   ["profile", ["profile", "profil", "data", "diri", "biodata", "who", "siapa", "identity"]],
   ["skills", ["skill", "skills", "kemampuan", "tools", "tech", "keahlian", "stack"]],

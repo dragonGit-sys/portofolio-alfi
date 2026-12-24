@@ -39,7 +39,7 @@ type RobotState = {
   prevY: number;
 };
 
-const SECTION_IDS: RobotSectionId[] = ["home", "work", "profile", "skills", "about", "record", "contact"];
+const SECTION_IDS: RobotSectionId[] = ["home", "build", "work", "profile", "skills", "about", "record", "contact"];
 
 const WALK_SPEED = 380;
 const CLIMB_SPEED = 260;
@@ -131,6 +131,7 @@ export function RobotCompanion({ activeSection, onNavigate }: { activeSection: s
   const [rails, setRails] = useState<RailSystem | null>(null);
   const [reduced, setReduced] = useState(false);
   const [panelOpen, setPanelOpen] = useState(false);
+  const [labYield, setLabYield] = useState(false);
   const [bubble, setBubble] = useState<{ section: RobotSectionId; text?: string } | null>(null);
   const [bubbleVisible, setBubbleVisible] = useState(false);
   const [query, setQuery] = useState("");
@@ -180,6 +181,47 @@ export function RobotCompanion({ activeSection, onNavigate }: { activeSection: s
   useEffect(() => {
     panelOpenRef.current = panelOpen;
   }, [panelOpen]);
+
+  useEffect(() => {
+    if (labYield && panelOpen) setPanelOpen(false);
+  }, [labYield, panelOpen]);
+
+  useEffect(() => {
+    const sync = () => {
+      if (document.querySelector("dialog[open]")) {
+        setLabYield(true);
+        return;
+      }
+      const lab = document.querySelector(".work__lab");
+      if (!lab) {
+        setLabYield(false);
+        return;
+      }
+      const rect = lab.getBoundingClientRect();
+      const viewport = window.innerHeight || 1;
+      const visible = Math.max(0, Math.min(rect.bottom, viewport) - Math.max(rect.top, 0));
+      setLabYield(visible > viewport * 0.2);
+    };
+    sync();
+    let raf = 0;
+    const schedule = () => {
+      if (raf) return;
+      raf = window.requestAnimationFrame(() => {
+        raf = 0;
+        sync();
+      });
+    };
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    const observer = new MutationObserver(schedule);
+    observer.observe(document.body, { attributes: true, attributeFilter: ["open"], subtree: true });
+    return () => {
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      observer.disconnect();
+      if (raf) window.cancelAnimationFrame(raf);
+    };
+  }, []);
 
   const showBubble = useCallback(
     (section: RobotSectionId, text?: string, duration = 7600) => {
@@ -617,7 +659,12 @@ export function RobotCompanion({ activeSection, onNavigate }: { activeSection: s
   const bubbleText = bubble?.text ?? (SECTION_IDS.includes(bubbleSection) ? copy.notes[bubbleSection] : "");
 
   return (
-    <div ref={rootRef} className={`robot-companion${reduced ? " is-reduced" : ""}`} data-panel-open={panelOpen ? "true" : undefined}>
+    <div
+      ref={rootRef}
+      className={`robot-companion${reduced ? " is-reduced" : ""}${labYield ? " is-yielded" : ""}`}
+      data-panel-open={panelOpen ? "true" : undefined}
+      aria-hidden={labYield || undefined}
+    >
       {rails && !reduced && (
         <svg
           className="robot-rails"

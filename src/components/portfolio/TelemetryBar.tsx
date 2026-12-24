@@ -33,11 +33,10 @@ export function TelemetryBar() {
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
-    const controller = new AbortController();
     let alive = true;
     setStatus("loading");
 
-    fetch("/api/telemetry", { signal: controller.signal, cache: "no-store" })
+    fetch("/api/telemetry", { cache: "no-store" })
       .then(async (response) => {
         if (!response.ok) throw new Error(`Telemetry request failed with ${response.status}`);
         return (await response.json()) as TelemetryData;
@@ -54,7 +53,6 @@ export function TelemetryBar() {
 
     return () => {
       alive = false;
-      controller.abort();
     };
   }, [attempt]);
 

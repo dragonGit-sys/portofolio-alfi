@@ -100,16 +100,16 @@ export function LoaderScreen({ onDone }: LoaderScreenProps) {
     const stage = stageRef.current;
     gsap
       .timeline({ onComplete: finish })
-      .to(stage, { scale: 1.35, autoAlpha: 0, duration: 0.9, ease: "power3.in" }, 0)
+      .to(stage, { scale: 1.35, autoAlpha: 0, duration: 0.3, ease: "power3.in" }, 0)
       .to(".loader__top, .loader__bottom, .loader__skip, .loader__hud", {
         y: -16,
         autoAlpha: 0,
-        duration: 0.4,
-        stagger: 0.04,
+        duration: 0.16,
+        stagger: 0.015,
         ease: "power2.in",
       }, 0)
-      .to(root, { clipPath: "inset(0% 0% 100% 0%)", duration: 0.85, ease: "power4.inOut" }, 0.12)
-      .to(root, { autoAlpha: 0, duration: 0.01 }, 0.9);
+      .to(root, { clipPath: "inset(0% 0% 100% 0%)", duration: 0.28, ease: "power4.inOut" }, 0.03)
+      .to(root, { autoAlpha: 0, duration: 0.01 }, 0.32);
   }, [finish]);
 
   // Reduced motion: show the page immediately without the intro sequence.
@@ -158,49 +158,49 @@ export function LoaderScreen({ onDone }: LoaderScreenProps) {
       tl.fromTo(
         tiltRef.current,
         { rotationY: -26, rotationX: 10, scale: baseScale * 0.78, autoAlpha: 0 },
-        { rotationY: 0, rotationX: 0, scale: baseScale, autoAlpha: 1, duration: 1.25, ease: "power3.out" },
+        { rotationY: 0, rotationX: 0, scale: baseScale, autoAlpha: 1, duration: 0.45, ease: "power3.out" },
         0,
       )
         .fromTo(
           ".loader__edge",
           { autoAlpha: 0, scaleX: 0 },
-          { autoAlpha: 1, scaleX: 1, duration: 0.5, stagger: 0.045, ease: "power2.out" },
-          0.35,
+          { autoAlpha: 1, scaleX: 1, duration: 0.22, stagger: 0.015, ease: "power2.out" },
+          0.08,
         )
         .fromTo(
           ".loader__node",
           { scale: 0, autoAlpha: 0 },
-          { scale: 1, autoAlpha: 1, duration: 0.5, stagger: 0.055, ease: "back.out(2.2)" },
-          0.5,
+          { scale: 1, autoAlpha: 1, duration: 0.24, stagger: 0.02, ease: "back.out(2.2)" },
+          0.12,
         )
         .fromTo(
           ".loader__plate",
           { autoAlpha: 0, y: 14 },
-          { autoAlpha: 1, y: 0, duration: 0.55, stagger: 0.08, ease: "power2.out" },
-          0.7,
+          { autoAlpha: 1, y: 0, duration: 0.24, stagger: 0.03, ease: "power2.out" },
+          0.18,
         )
         .fromTo(
           ".loader__kicker, .loader__heading",
           { y: 26, autoAlpha: 0 },
-          { y: 0, autoAlpha: 1, duration: 0.7, stagger: 0.09 },
-          0.15,
+          { y: 0, autoAlpha: 1, duration: 0.32, stagger: 0.03 },
+          0.04,
         )
         .fromTo(
           ".loader__meter, .loader__skip",
           { y: 16, autoAlpha: 0 },
-          { y: 0, autoAlpha: 1, duration: 0.6, stagger: 0.06 },
-          0.3,
+          { y: 0, autoAlpha: 1, duration: 0.28, stagger: 0.03 },
+          0.08,
         )
         .to(
           worldRef.current,
-          { rotationZ: PERSPECTIVE_Z + 5, rotationX: PERSPECTIVE_X - 3, duration: 2.9, ease: "sine.inOut" },
-          0.5,
+          { rotationZ: PERSPECTIVE_Z + 5, rotationX: PERSPECTIVE_X - 3, duration: 0.72, ease: "sine.inOut" },
+          0.15,
         )
-        .to(tiltRef.current, { rotationY: 9, duration: 2.5, ease: "sine.inOut" }, 0.6)
+        .to(tiltRef.current, { rotationY: 9, duration: 0.7, ease: "sine.inOut" }, 0.2)
         .to(
           progress,
-          { value: total, duration: 2.35, ease: "power2.inOut", onUpdate: paint },
-          0.3,
+          { value: total, duration: 0.62, ease: "power2.inOut", onUpdate: paint },
+          0.06,
         )
         .call(() => {
           if (pctRef.current) pctRef.current.textContent = "100";
@@ -211,8 +211,8 @@ export function LoaderScreen({ onDone }: LoaderScreenProps) {
             tick.classList.add("is-done");
           });
         })
-        .to(".loader__heading", { y: -8, autoAlpha: 0, duration: 0.3, ease: "power2.in" }, "+=0.14")
-        .to(".loader__status", { letterSpacing: "0.08em", color: "var(--text)", duration: 0.3 }, "<");
+        .to(".loader__heading", { y: -8, autoAlpha: 0, duration: 0.12, ease: "power2.in" }, "+=0.03")
+        .to(".loader__status", { letterSpacing: "0.08em", color: "var(--text)", duration: 0.12 }, "<");
 
       paint();
 
